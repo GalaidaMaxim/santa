@@ -15,4 +15,9 @@ class Santa_memory:
         with open("./data.txt", mode="w", encoding="utf-8") as f:
             text = json.dumps(self.projects)
             f.write(text)
-    
+    def create_project(self, name, owner):
+        for p in self.projects:
+            if name == p["name"]:
+                return False
+        self.projects.append({"name": name, "owner": owner, "members": [owner], "table": []})
+        self.save()
