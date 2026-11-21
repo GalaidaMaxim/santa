@@ -21,3 +21,25 @@ class Santa_memory:
                 return False
         self.projects.append({"name": name, "owner": owner, "members": [owner], "table": []})
         self.save()
+    def get_posible_projects(self, id):
+        possible = []
+        for p in self.projects:
+            triger = True
+            for m in p["members"]:
+                if m['id'] == id:
+                    triger = False
+                    break
+            if triger:
+                possible.append(p["name"])
+        return possible
+    def add_member(self, p_name, id, name):
+        project = {}
+        for p in self.projects:
+            if p["name"] == p_name:
+                project = p
+                break
+
+
+            
+        project["members"].append({"id": id, "name": name})
+        self.save()
