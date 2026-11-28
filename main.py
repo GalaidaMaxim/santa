@@ -42,6 +42,17 @@ def on_call(call):
     elif "joinP" in call.data:
         p_name = call.data.split("_")[1]
         print(p_name)
+    elif call.data == "edit":
+        p = sm.get_owners_projects(call.from_user.id)
+        keyboard = types.InlineKeyboardMarkup()
+        for name in p:
+            button = types.InlineKeyboardButton(name, callback_data=f"editP_{name}")
+            keyboard.row(button)
+        bot.send_message(call.from_user.id, "Оберіть спільнотиу для керування",reply_markup=keyboard)
+    elif "editP" in call.data:
+        p_name = call.data.split("_")[1]
+        
+
 
 
 bot.polling()

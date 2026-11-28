@@ -38,8 +38,11 @@ class Santa_memory:
             if p["name"] == p_name:
                 project = p
                 break
-
-
-            
         project["members"].append({"id": id, "name": name})
         self.save()
+    def get_owners_projects(self, id):
+        projects = []
+        for p in self.projects:
+            if p["owner"]["id"] == id:
+                projects.append(p["name"])
+        return projects
