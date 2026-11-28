@@ -46,3 +46,9 @@ class Santa_memory:
             if p["owner"]["id"] == id:
                 projects.append(p["name"])
         return projects
+    def delete_project(self, name):
+        for index, p in enumerate(self.projects):
+            if p["name"] == name:
+                del self.projects[index]
+                break
+        self.save()

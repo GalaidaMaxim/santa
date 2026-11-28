@@ -57,8 +57,10 @@ def on_call(call):
         keyboard.row(b1)
         keyboard.row(b2)
         bot.send_message(call.from_user.id, f"Керування {p_name}", reply_markup=keyboard)
-
-
+    elif "deleteP" in call.data:
+        p_name = call.data.split("_")[1]
+        sm.delete_project(p_name)
+        bot.send_message(call.from_user.id,f"Спільноту {p_name} видалено")
 
 
 
