@@ -51,7 +51,14 @@ def on_call(call):
         bot.send_message(call.from_user.id, "Оберіть спільнотиу для керування",reply_markup=keyboard)
     elif "editP" in call.data:
         p_name = call.data.split("_")[1]
-        
+        keyboard = types.InlineKeyboardMarkup()
+        b1 = types.InlineKeyboardButton(f"Активувати {p_name}", callback_data=f"activateP_{p_name}")
+        b2 = types.InlineKeyboardButton(f"Видалити {p_name}", callback_data=f"deleteP_{p_name}")
+        keyboard.row(b1)
+        keyboard.row(b2)
+        bot.send_message(call.from_user.id, f"Керування {p_name}", reply_markup=keyboard)
+
+
 
 
 
