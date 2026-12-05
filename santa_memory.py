@@ -52,3 +52,18 @@ class Santa_memory:
                 del self.projects[index]
                 break
         self.save()
+    def get_projects_by_user_id(self, id):
+        projects = []
+        for p in self.projects:
+            for m in p["members"]:
+                if m["id"] == id:
+                    projects.append(p["name"])
+        return projects
+    def delete_member(self, id, p_name):
+        for p in self.projects:
+            if p["name"] == p_name:
+                for index, member in enumerate(p["members"]):
+                    if member["id"] == id:
+                        del p["members"][index]
+                        self.save()
+                        return
